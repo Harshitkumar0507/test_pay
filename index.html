@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Funny Razorpay Demo</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    }
+    .payment-box {
+      background: #fffbea;
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: popIn 0.8s ease;
+    }
+    h2 {
+      color: #d35400;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 12px;
+      margin: 10px;
+      width: 230px;
+      border: 2px solid #f39c12;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 14px 25px;
+      background: linear-gradient(45deg, #e67e22, #d35400);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .emoji {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-box">
+    <div class="emoji">🐘✨🪔🌸</div>
+    <h2>Kindly help your poor batchmate 🙏 <br> 
+        Lord Ganesha will bless you with prosperity this Ganesh Chaturthi ✨</h2>
+    
+    <input type="number" id="amount" placeholder="💰 Enter Amount (INR)">
+    <br>
+    <button id="payBtn">💳 Pay Now</button>
+  </div>
+
+  <!-- Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    document.getElementById("payBtn").onclick = function(e){
+      e.preventDefault();
+      var amount = document.getElementById("amount").value;
+
+      if(amount === "" || amount <= 0){
+        alert("⚠️ Please enter a valid amount!");
+        return;
+      }
+
+      if(amount < 100){
+        alert("😅 Common man! Be generous... Lord Ganesha is watching 👀✨");
+        return;
+      }
+
+      var options = {
+        "key": "rzp_test_RADZ8n1sY2BHNP", // Replace with your Test Key ID
+        "amount": amount * 100, // Amount is in paise
+        "currency": "INR",
+        "name": "Generosity Fund",
+        "description": "Test Donation",
+        "image": "https://razorpay.com/favicon.png",
+        "handler": function (response){
+            alert("🎉 Payment Successful! 🎉\nPayment ID: " + response.razorpay_payment_id);
+        },
+        "prefill": {
+            "name": "Harshit Kumar",
+            "email": "test@example.com",
+            "contact": "9999999999"
+        },      
+        "theme": {
+            "color": "#d35400"
+        }
+      };
+      var rzp1 = new Razorpay(options);
+      rzp1.open();
+    }
+  </script>
+</body>
+</html>
